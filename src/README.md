@@ -152,3 +152,16 @@ CI runs on push and PR via `.github/workflows/ci.yml` across Node.js 22.12, 22, 
 The repo root `action.yml` is a GitHub Action that runs `agent-runway ci-check` (inputs `profile`, `version`, `working-directory`).
 
 The package publishes `dist/`, `src/core`, `src/stacks`, `USAGE.md`, `EXTENDING.md`, and `action.yml`. See `files` in `package.json` for the exact list.
+
+## Releasing
+
+Releases are published by `.github/workflows/publish.yml` when a version tag is pushed. It uses npm trusted publishing, so no npm token or OTP is stored in the repository.
+
+One-time setup on npmjs.com (package `@adonai-labs/agent-runway` -> Settings -> Trusted Publisher -> GitHub Actions): organization `adonai-labs`, repository `agent-runway`, workflow filename `publish.yml`.
+
+Per release:
+
+1. Update `version` in `package.json` and the `[x.y.z]` heading and date in `CHANGELOG.md`, merge to `main`, and wait for CI to pass.
+2. `git tag vX.Y.Z && git push origin vX.Y.Z`.
+
+The workflow refuses to publish if the tag does not match `package.json`, if the tagged commit is not on `main`, or if the tests fail. A published npm version cannot be replaced; fix mistakes with a patch release.

@@ -21,6 +21,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - Managed-entry manifests (`.agent-runway-managed.json`) so updates replace only what Agent Runway installed. User-authored skills, rules, commands, and agents are no longer deleted.
 - `agent-runway metrics` reads verdicts from `.agent-runway/logs/` (reviews, council) as well as specs, shows monthly pass-rate trends, and supports `--json`. New gates: `council` and `safety-check`.
 - `agent-runway ci-check --format markdown`, automatic GitHub step summary, and a reusable GitHub Action (`action.yml`).
+- Tag-triggered publish workflow (`.github/workflows/publish.yml`): pushing `vX.Y.Z` checks the tag against `package.json` and `main`, runs the tests, publishes to npm through trusted publishing (OIDC, no stored token) and creates the GitHub Release from this changelog.
 - Electron stack skill (`electron-core`); spec templates for Go, Python, Node.js, and TypeScript; `developer-profiles.md` and `spec-creator.config.md` config templates.
 
 ### Changed

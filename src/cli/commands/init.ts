@@ -195,6 +195,7 @@ export async function initCommand(options: InitOptions) {
     if (selectedStacks.length > 0) {
       console.log(chalk.gray(`Installed stacks: ${selectedStacks.join(', ')}`));
     }
+    console.log(chalk.gray('\nSomething unclear or not working? `npx agent-runway doctor` checks the install; `npx agent-runway feedback` opens a pre-filled report.'));
   } catch (error) {
     spinner.fail(chalk.red('Installation failed'));
     console.error(error);

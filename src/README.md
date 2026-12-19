@@ -29,7 +29,7 @@ src/
 │
 └── cli/                        # CLI implementation (TypeScript)
     ├── index.ts                # Command registration (commander)
-    ├── commands/               # init, add, remove, update, upgrade, list, status, metrics, ci-check
+    ├── commands/               # init, add, remove, update, upgrade, list, status, metrics, ci-check, doctor, feedback
     │                           # (+ installation.ts: shared project/global config loading)
     ├── presets/index.ts        # STACKS and PRESETS
     ├── utils/
@@ -37,6 +37,8 @@ src/
     │   ├── markdown.ts         # Frontmatter, marker blocks, {{placeholder}} resolution
     │   ├── paths.ts            # Package root and source paths
     │   ├── update-check.ts     # Once-a-day "newer version available" notice
+    │   ├── link-check.ts       # Installed-output link and placeholder checker (doctor + installed-links)
+    │   ├── open-url.ts         # Opens the browser without a shell (feedback)
     │   └── install/
     │       ├── content.ts      # Skills, rules, commands, agents, managed manifests, spec templates
     │       ├── cursor.ts       # Cursor target

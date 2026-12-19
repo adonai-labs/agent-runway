@@ -1,0 +1,39 @@
+name: I tried it
+description: Tell us what worked and what did not, even if nothing is broken
+title: "[Feedback] "
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You do not need a bug to open this. A short note about what you tried, where it helped, and where it got in the way is exactly what shapes the next release. Running `npx agent-runway feedback --type experience` opens this form with your environment filled in.
+  - type: textarea
+    id: tried
+    attributes:
+      label: What did you try?
+      description: For example, "installed Lite for a side project and used express and code-review for a week".
+    validations:
+      required: true
+  - type: textarea
+    id: worked
+    attributes:
+      label: What worked well?
+  - type: textarea
+    id: friction
+    attributes:
+      label: Where did it get in the way?
+      description: Confusing steps, too much ceremony, instructions the agent ignored, anything.
+  - type: dropdown
+    id: again
+    attributes:
+      label: Would you keep using it?
+      options:
+        - Yes
+        - Maybe
+        - Probably not
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: Pre-filled by `agent-runway feedback`. Versions, installed targets, and doctor check names only.
+      render: text

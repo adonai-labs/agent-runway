@@ -212,6 +212,27 @@ The command keeps the existing mode, targets, and stacks from `.agent-runway/age
 
 Your own skills, rules, commands, and agents are preserved too: each folder Agent Runway writes to (skills, rules, commands, agents, prompts) keeps a `.agent-runway-managed.json` manifest, and an update replaces only the entries listed there. Projects installed before 1.7 are migrated automatically: the config moves from `.cursor/` to `.agent-runway/`, and Claude Code skills move from the old `.agent-runway/skills/` folder (now removed) to `.claude/skills/`.
 
+### Check Your Installation
+
+```bash
+agent-runway doctor          # human-readable
+agent-runway doctor --json   # for scripts and CI
+```
+
+`doctor` checks the Node.js version, that the installed files match the CLI version, that every skill, rule, command, and agent expected for your targets and mode is in place, that the `CLAUDE.md` and `copilot-instructions.md` blocks exist, that the `.agent-runway/` folders are present, that no pre-1.7 leftovers remain, and that installed files contain no unresolved `{{placeholders}}` or broken links. Each problem comes with a suggested fix, usually `agent-runway update`. The exit code is 1 when a check fails, so it can run in CI.
+
+Warnings about broken links can include files you wrote yourself inside the same folders; only Agent Runway's own files are rewritten by `update`.
+
+### Send Feedback
+
+```bash
+agent-runway feedback                  # choose: bug, idea, or "I tried it"
+agent-runway feedback --type bug       # skip the prompt
+agent-runway feedback --type idea --print   # print the link instead of opening a browser
+```
+
+The command opens a pre-filled GitHub issue form. Included: the Agent Runway version, Node version, OS, installed version, mode, targets, stacks, and the names of failing or warning `doctor` checks. Not included: file paths, file contents, project or user names. Nothing is sent by the CLI; you review and submit the form on GitHub.
+
 ### Delivery Metrics
 
 ```bash
@@ -804,6 +825,8 @@ Disable searches that don't apply to your project:
 ---
 
 ## Troubleshooting
+
+Start with `agent-runway doctor`: it lists missing files, version drift, and broken links with the command that fixes each. If it cannot explain the problem, `agent-runway feedback --type bug` opens a pre-filled report.
 
 ### Rules Not Activating (Cursor)
 

@@ -210,6 +210,8 @@ agent-runway status        # Show installation state
 agent-runway metrics       # Delivery scorecard and monthly trends from gate verdicts + run logs
 agent-runway ci-check      # Optional governance validation for CI (text, --json, --format markdown)
 agent-runway upgrade       # Upgrade Lite projects to Structured mode
+agent-runway doctor        # Check the installation (missing files, version drift, broken links)
+agent-runway feedback      # Open a pre-filled GitHub issue (nothing is sent automatically)
 ```
 
 ### Updating Existing Projects
@@ -378,6 +380,18 @@ In GitHub Actions, use the bundled action. The report is also written to the wor
 `--format markdown` prints the same report for posting as a PR comment, and `--json` gives a machine-readable result. Gate verdicts are read from `.agent-runway/specs/` and `.agent-runway/logs/` (reviews, council), and `agent-runway metrics` shows pass-rate trends by month.
 
 Preview status means the command is usable, but its checks and JSON shape may still evolve before being treated as a stable CI contract.
+
+## Feedback
+
+Agent Runway improves from what people hit while using it, and you do not need a bug to say something.
+
+```bash
+npx agent-runway feedback
+```
+
+This opens a GitHub issue form pre-filled with your Agent Runway and Node versions, OS, installed targets, mode, stacks, and the names of any failing `doctor` checks. It contains no file paths, code, or project names, and nothing is sent until you review it and press Submit on GitHub. There are three forms: something did not work, an idea or request, and "I tried it" for what worked and what did not.
+
+If an install looks off, run `npx agent-runway doctor` first. See [CONTRIBUTING.md](CONTRIBUTING.md) to work on the code.
 
 ## Roadmap
 

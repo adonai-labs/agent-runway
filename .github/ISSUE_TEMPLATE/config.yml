@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Usage guide
+    url: https://github.com/adonai-labs/agent-runway/blob/main/USAGE.md
+    about: Commands, install layout per environment, and troubleshooting. Run `npx agent-runway doctor` to check your install.

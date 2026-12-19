@@ -9,6 +9,8 @@ import { removeCommand } from './commands/remove';
 import { updateCommand } from './commands/update';
 import { upgradeCommand } from './commands/upgrade';
 import { collectMetrics } from './commands/metrics';
+import { runDoctor } from './commands/doctor';
+import { DIAGNOSTICS_FIELD_ID, FEEDBACK_FORMS, buildDiagnostics, buildFeedbackUrl, type FeedbackType } from './commands/feedback';
 import { normalizeTargets, findInvalidTargets, getPackageVersion, compareVersions } from './utils';
 
 // Pure-function checks
@@ -464,6 +466,72 @@ async function testMetricsReadsReviewLogsAndTrends(): Promise<void> {
   console.log('ok content:metricsReadsReviewLogsAndTrends');
 }
 
+async function testDoctorFlagsAndRepairs(): Promise<void> {
+  const originalCwd = process.cwd();
+  const tempRoot = await fs.mkdtemp(path.join(os.tmpdir(), 'agent-runway-doctor-'));
+  const problems = (report: Awaited<ReturnType<typeof runDoctor>>) => report.checks.filter((c) => c.status !== 'ok').map((c) => c.id);
+  try {
+    process.chdir(tempRoot);
+
+    const empty = await runDoctor(tempRoot);
+    assert.ok(!empty.ok, 'doctor fails when nothing is installed');
+    assert.ok(empty.checks.some((c) => c.id === 'installation' && c.status === 'fail'), 'missing installation is reported');
+
+    await initCommand({ yes: true, scope: 'project', target: 'all', stacks: 'node,typescript' });
+    assert.deepStrictEqual(problems(await runDoctor(tempRoot)), [], 'a fresh install has no warnings or failures');
+
+    await fs.remove(path.join(tempRoot, '.cursor', 'skills', 'lead'));
+    await fs.appendFile(path.join(tempRoot, '.claude', 'skills', 'start', 'SKILL.md'), '\nsee {{skills}}/x\n');
+    await fs.ensureDir(path.join(tempRoot, '.agent-runway', 'skills'));
+    const broken = await runDoctor(tempRoot);
+    const statusOf = (id: string) => broken.checks.find((c) => c.id === id)?.status;
+    assert.ok(!broken.ok, 'broken install is not ok');
+    assert.strictEqual(statusOf('target:cursor'), 'fail', 'missing skill is a failure');
+    assert.strictEqual(statusOf('placeholders'), 'fail', 'unresolved placeholder is a failure');
+    assert.strictEqual(statusOf('legacy'), 'warn', 'pre-1.7 leftovers are a warning');
+    assert.strictEqual(statusOf('target:claude'), 'ok', 'untouched targets stay ok');
+
+    await updateCommand({});
+    assert.deepStrictEqual(problems(await runDoctor(tempRoot)), [], 'update repairs everything doctor flagged');
+  } finally {
+    process.chdir(originalCwd);
+    await fs.remove(tempRoot);
+  }
+  console.log('ok content:doctorFlagsAndRepairs');
+}
+
+async function testFeedbackUrlAndDiagnostics(): Promise<void> {
+  const originalCwd = process.cwd();
+  const tempRoot = await fs.mkdtemp(path.join(os.tmpdir(), 'agent-runway-feedback-'));
+  try {
+    process.chdir(tempRoot);
+    await initCommand({ yes: true, scope: 'project', target: 'cursor', stacks: 'typescript' });
+
+    const diagnostics = await buildDiagnostics(tempRoot);
+    assert.ok(/^agent-runway: \d+\.\d+\.\d+/.test(diagnostics), 'diagnostics start with the CLI version');
+    assert.ok(diagnostics.includes('targets: cursor') && diagnostics.includes('stacks: typescript'), 'diagnostics list targets and stacks');
+    assert.ok(!diagnostics.includes(tempRoot) && !diagnostics.includes(os.homedir()), 'diagnostics contain no local paths');
+
+    for (const type of Object.keys(FEEDBACK_FORMS) as FeedbackType[]) {
+      const url = new URL(buildFeedbackUrl(type, diagnostics, 'https://github.com/example/repo/'));
+      assert.strictEqual(url.origin + url.pathname, 'https://github.com/example/repo/issues/new', `${type}: issue URL`);
+      assert.strictEqual(url.searchParams.get('template'), FEEDBACK_FORMS[type].template, `${type}: template`);
+      assert.strictEqual(url.searchParams.get(DIAGNOSTICS_FIELD_ID), diagnostics, `${type}: diagnostics round-trip`);
+
+      const form = await fs.readFile(path.join(__dirname, '..', '.github', 'ISSUE_TEMPLATE', FEEDBACK_FORMS[type].template), 'utf-8');
+      assert.ok(form.includes(`id: ${DIAGNOSTICS_FIELD_ID}`), `${type}: form has the diagnostics field the CLI pre-fills`);
+    }
+
+    const long = buildFeedbackUrl('bug', 'x'.repeat(10000), 'https://github.com/example/repo');
+    assert.ok(long.length < 7000, 'long diagnostics are truncated to keep the URL valid');
+    assert.ok(decodeURIComponent(long).includes('[truncated]'), 'truncation is marked');
+  } finally {
+    process.chdir(originalCwd);
+    await fs.remove(tempRoot);
+  }
+  console.log('ok content:feedbackUrlAndDiagnostics');
+}
+
 async function testVerdictMarkersPresent(): Promise<void> {
   await withTempInstall(async (root) => {
     const skills = path.join(root, '.cursor', 'skills');
@@ -561,6 +629,8 @@ async function main(): Promise<void> {
   await testCursorAgentParity();
   await testMetricsAggregates();
   await testMetricsReadsReviewLogsAndTrends();
+  await testDoctorFlagsAndRepairs();
+  await testFeedbackUrlAndDiagnostics();
   await testVerdictMarkersPresent();
   await testCiCheckStrict();
   await testCiCheckClean();

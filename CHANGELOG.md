@@ -6,6 +6,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 
 ---
 
+## [Unreleased]
+
+### Added
+
+- `agent-runway doctor`: checks the Node.js version, version drift, the expected skills, rules, commands, and agents for each installed target and mode, the `CLAUDE.md` and Copilot instruction blocks, the `.agent-runway/` folders, pre-1.7 leftovers, and unresolved placeholders or broken links in installed files. Each finding includes a fix; exits 1 on failures; `--json` for scripts.
+- `agent-runway feedback`: opens a pre-filled GitHub issue form (bug, idea, or "I tried it") with versions, OS, installed targets, mode, stacks, and the names of failing `doctor` checks. No paths, code, or project names are included and nothing is sent automatically.
+- GitHub issue forms for the three feedback types, and `CONTRIBUTING.md`.
+
+---
+
 ## [1.7.0] - 2026-11-26
 
 ### Breaking changes

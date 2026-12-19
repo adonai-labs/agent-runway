@@ -1,0 +1,42 @@
+name: I have an idea or a request
+description: A missing capability, a rough edge, or a change that would make delivery easier
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ideas are most useful when they start from a problem you actually hit. Running `npx agent-runway feedback --type idea` opens this form with your environment filled in.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      description: What were you doing, and what got in the way?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What do you do today instead?
+      description: Workarounds, other tools, or alternatives you considered.
+  - type: dropdown
+    id: context
+    attributes:
+      label: How do you work?
+      options:
+        - On my own
+        - In a small team
+        - In a larger organization
+        - Prefer not to say
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: Pre-filled by `agent-runway feedback`. Versions, installed targets, and doctor check names only.
+      render: text

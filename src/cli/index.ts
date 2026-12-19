@@ -10,6 +10,8 @@ import { statusCommand } from './commands/status';
 import { metricsCommand } from './commands/metrics';
 import { ciCheckCommand } from './commands/ci-check';
 import { upgradeCommand } from './commands/upgrade';
+import { doctorCommand } from './commands/doctor';
+import { feedbackCommand } from './commands/feedback';
 import { getPackageVersion } from './utils';
 import { notifyIfUpdateAvailable } from './utils/update-check';
 
@@ -78,6 +80,19 @@ program
   .option('--json', 'Emit machine-readable JSON result')
   .option('--format <format>', 'Output format: text (default), json, or markdown')
   .action(ciCheckCommand);
+
+program
+  .command('doctor')
+  .description('Check that the installation is complete and healthy (missing files, version drift, broken links)')
+  .option('--json', 'Emit machine-readable JSON')
+  .action(doctorCommand);
+
+program
+  .command('feedback')
+  .description('Open a pre-filled GitHub issue with your environment details (nothing is sent automatically)')
+  .option('-t, --type <type>', 'bug, idea, or experience')
+  .option('--print', 'Print the link instead of opening the browser')
+  .action(feedbackCommand);
 
 program
   .parseAsync(process.argv)

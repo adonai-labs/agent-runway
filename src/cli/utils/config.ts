@@ -33,6 +33,13 @@ export function getPackageVersion(): string {
   return cachedVersion;
 }
 
+// Public repository URL from package.json, used to build links (issues, docs).
+export function getRepositoryUrl(): string {
+  const pkg = fs.readJsonSync(path.join(PACKAGE_ROOT, 'package.json'));
+  const raw = String(pkg.repository?.url ?? pkg.repository ?? '');
+  return raw.replace(/^git\+/, '').replace(/\.git$/, '') || 'https://github.com/adonai-labs/agent-runway';
+}
+
 // Compares dotted numeric versions (e.g. "1.4.1"). Returns -1 if a < b, 0 if equal, 1 if a > b.
 export function compareVersions(a: string, b: string): number {
   const parse = (v: string) => v.split('.').map((n) => Number.parseInt(n, 10) || 0);

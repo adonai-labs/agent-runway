@@ -1,0 +1,56 @@
+name: Something did not work
+description: A bug in the CLI, or in an installed skill, rule, command, or agent
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting this. Running `npx agent-runway feedback --type bug` opens this form with your environment already filled in. Nothing is sent automatically, and the diagnostics contain no paths, code, or project names.
+        Running `npx agent-runway doctor` first often shows what is wrong and how to fix it.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where did it go wrong?
+      options:
+        - CLI (init, update, add, remove, upgrade, status, metrics, ci-check, doctor)
+        - A skill or command (lead, code-review, start, ...)
+        - Rules or a stack (dotnet, typescript, node, react, python, go, rust, electron)
+        - Documentation
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you run or ask the agent to do, and what did you get?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Optional, but a minimal sequence helps a lot.
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Which agent environment?
+      options:
+        - Cursor
+        - Claude Code
+        - VS Code Copilot
+        - More than one
+        - Not relevant
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: Pre-filled by `agent-runway feedback`. Versions, installed targets, and doctor check names only.
+      render: text

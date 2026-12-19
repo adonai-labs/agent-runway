@@ -31,3 +31,6 @@ coverage/
 # Temporary files
 tmp/
 temp/
+
+# Python wheels downloaded by tooling (never part of this package)
+*.whl

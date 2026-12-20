@@ -332,7 +332,7 @@ The core framework is stack-agnostic. No stack has its own slash command. Stacks
 | TypeScript | `typescript-core` | Vitest, Zod, Pino, ESLint flat config | 6 | Yes | Deep |
 | React | `react-core` | React 19 SPA (Vite), React Query | 2 | Yes | Deep |
 | Node.js | `node-core` | Express 5 / Fastify services | 4 | Yes | Standard |
-| Electron | `electron-core` | Secure main/preload/renderer, typed IPC | 3 | No | Standard |
+| Electron | `electron-core` | Secure main/preload/renderer, typed IPC | 3 | Yes | Standard |
 | Rust | `rust-core` | Axum 0.8, sqlx, tracing (edition 2024) | 1 | Yes | Standard |
 | Python | `python-core` | FastAPI, pytest, ruff, uv | 1 | Yes | Light rules, full skill |
 | Go | `go-core` | net/http / chi, slog | 1 | Yes | Light rules, full skill |

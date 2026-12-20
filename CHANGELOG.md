@@ -6,6 +6,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 
 ---
 
+## [Unreleased]
+
+### Added
+
+- Electron spec template (`src/stacks/electron/spec-templates/spec-template.md`) covering process boundaries, the IPC contract, security impact, packaging/auto-update, and test approach. (#4)
+
+---
+
 ## [1.7.1] - 2026-12-19
 
 ### Added
